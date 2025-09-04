@@ -8,6 +8,7 @@ const companionRequestSchema = new mongoose.Schema({
   availability: { type: String, required: true },
   description: { type: String },
   image: { type: String },
+  whatsapp: { type: String },
   status: { type: String, enum: ["pending", "accepted", "rejected"], default: "pending" },
   reviewedBy: { type: String }, // admin email or id
   reviewedAt: { type: Date },

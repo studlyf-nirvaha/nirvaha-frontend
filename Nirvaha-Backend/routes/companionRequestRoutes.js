@@ -53,10 +53,12 @@ router.post("/:id/accept", verifyToken, checkRole("admin"), async (req, res) => 
       availability: request.availability,
       description: request.description,
       image: request.image,
+      whatsapp: request.whatsapp, // Assuming email is used for WhatsApp contact
       rating: 4
     });
     await companion.save();
-    res.json({ request, companion });
+    await CompanionRequest.findByIdAndDelete(req.params.id);
+    res.json({ companion });
   } catch (err) {
     res.status(400).json({ message: err.message });
   }

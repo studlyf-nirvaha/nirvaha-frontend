@@ -55,6 +55,7 @@ import AdminMarketplacePage from './components/AdminMarketplacePage';
 import CompanionRequestsReviewPage from './components/CompanionRequestsReviewPage'; 
 import AdminHRPage from './components/AdminHRPage';
 import AdminPage from './components/AdminPage';
+import RegisterCompanionRequest from './components/RegisterCompanionRequest';
 const queryClient = new QueryClient();
 
 function MainAppContent() {
@@ -159,6 +160,7 @@ function MainAppContent() {
             <Route path="/admin/companion-requests" element={<ProtectedRoute allowedRoles={["admin"]}><CompanionRequestsReviewPage /></ProtectedRoute>} />
             <Route path="/admin/hr" element={<ProtectedRoute allowedRoles={["admin"]}><AdminHRPage /></ProtectedRoute>} />
             <Route path="/admin" element={<ProtectedRoute allowedRoles={["admin"]}><AdminPage /></ProtectedRoute>} />
+            <Route path="/register-companion" element={<RegisterCompanionRequest />} />
             {/* Dashboard routes from first code */}
 
             <Route

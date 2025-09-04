@@ -23,6 +23,9 @@ export default function CompanionPage() {
   const [requests, setRequests] = useState<any[]>([]);
   const [loadingRequests, setLoadingRequests] = useState(false);
   const [errorRequests, setErrorRequests] = useState("");
+  const [reviewRequest, setReviewRequest] = useState<any | null>(null);
+  const [reviewLoading, setReviewLoading] = useState(false);
+  const [reviewError, setReviewError] = useState("");
 
   // Fetch companion registration requests
   const fetchRequests = async () => {
@@ -308,16 +311,97 @@ export default function CompanionPage() {
             ) : (
               <div className="space-y-4 max-h-96 overflow-y-auto">
                 {requests.map((req, idx) => (
-                  <div key={req._id || idx} className="border rounded-lg p-4 bg-gray-50">
+                  <div key={req._id || idx} className="border rounded-lg p-4 bg-gray-50 flex flex-col gap-2">
                     <div className="font-semibold text-purple-700">{req.name}</div>
                     <div className="text-sm text-gray-600">Email: {req.email}</div>
                     <div className="text-sm">Gender: {req.gender}</div>
                     <div className="text-sm">Specialization: {req.specialization}</div>
                     <div className="text-sm">Availability: {req.availability}</div>
                     <div className="text-sm">Description: {req.description}</div>
+                    <div className="text-sm">WhatsApp: {req.whatsapp}</div>
                     <div className="text-xs text-gray-400 mt-1">Request ID: {req._id}</div>
+                    <button className="mt-2 bg-teal-500 text-white px-4 py-2 rounded" onClick={async () => {
+                      setReviewLoading(true);
+                      setReviewError("");
+                      try {
+                        const res = await axios.get(`http://localhost:5000/api/companion-requests/${req._id}`, {
+                          headers: { Authorization: `Bearer ${token}` },
+                        });
+                        setReviewRequest(res.data);
+                      } catch (err) {
+                        setReviewError("Failed to load request details.");
+                      } finally {
+                        setReviewLoading(false);
+                      }
+                    }}>Review</button>
                   </div>
                 ))}
+      {/* Review Request Modal */}
+      {reviewRequest && (
+        <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', background: 'rgba(0,0,0,0.3)', zIndex: 1100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ background: 'white', borderRadius: '0.75rem', boxShadow: '0 2px 16px rgba(0,0,0,0.15)', padding: '2rem', width: '100%', maxWidth: '500px', position: 'relative' }}>
+            <button
+              className="absolute top-2 right-2 text-gray-500 hover:text-gray-700"
+              onClick={() => setReviewRequest(null)}
+            >
+              &times;
+            </button>
+            <h2 className="text-lg font-bold mb-4">Review Companion Request</h2>
+            <div className="space-y-2 mb-4">
+              <div><span className="font-semibold">Name:</span> {reviewRequest.name}</div>
+              <div><span className="font-semibold">Email:</span> {reviewRequest.email}</div>
+              <div><span className="font-semibold">Gender:</span> {reviewRequest.gender}</div>
+              <div><span className="font-semibold">Specialization:</span> {reviewRequest.specialization}</div>
+              <div><span className="font-semibold">Availability:</span> {reviewRequest.availability}</div>
+              <div><span className="font-semibold">Description:</span> {reviewRequest.description}</div>
+              <div><span className="font-semibold">Status:</span> {reviewRequest.status}</div>
+              <div><span className="font-semibold">Request ID:</span> {reviewRequest._id}</div>
+            </div>
+            {reviewError && <div className="text-red-500 mb-2">{reviewError}</div>}
+            <div className="flex gap-4">
+              <button
+                className="bg-green-500 text-white px-4 py-2 rounded font-semibold"
+                disabled={reviewLoading}
+                onClick={async () => {
+                  setReviewLoading(true);
+                  setReviewError("");
+                  try {
+                    await axios.post(`http://localhost:5000/api/companion-requests/${reviewRequest._id}/accept`, {}, {
+                      headers: { Authorization: `Bearer ${token}` },
+                    });
+                    setReviewRequest(null);
+                    fetchRequests();
+                    fetchCompanions();
+                  } catch (err) {
+                    setReviewError("Failed to accept request.");
+                  } finally {
+                    setReviewLoading(false);
+                  }
+                }}
+              >Accept</button>
+              <button
+                className="bg-red-500 text-white px-4 py-2 rounded font-semibold"
+                disabled={reviewLoading}
+                onClick={async () => {
+                  setReviewLoading(true);
+                  setReviewError("");
+                  try {
+                    await axios.post(`http://localhost:5000/api/companion-requests/${reviewRequest._id}/reject`, {}, {
+                      headers: { Authorization: `Bearer ${token}` },
+                    });
+                    setReviewRequest(null);
+                    fetchRequests();
+                  } catch (err) {
+                    setReviewError("Failed to reject request.");
+                  } finally {
+                    setReviewLoading(false);
+                  }
+                }}
+              >Reject</button>
+            </div>
+          </div>
+        </div>
+      )}
               </div>
             )}
           </div>

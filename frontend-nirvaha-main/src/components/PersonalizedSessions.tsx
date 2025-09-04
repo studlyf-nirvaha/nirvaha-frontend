@@ -71,57 +71,67 @@ const PersonalizedSessions = () => {
               <h2 className="text-3xl font-bold text-gray-900 mb-4">Professional Mental Health Experts</h2>
               <p className="text-gray-600">Connect directly with licensed peer professionals via WhatsApp for support</p>
             </div>
+            {/* Register as Companion Button */}
+            <div className="flex justify-center mt-8">
+              <button
+                onClick={() => window.location.href = '/register-companion'}
+                className="bg-teal-500 text-white px-6 py-3 rounded-xl font-semibold hover:bg-teal-600 transition-colors shadow-lg flex items-center gap-2"
+              >
+                <User className="w-5 h-5" />
+                Request to Register as Companion
+              </button>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {verifiedCompanions.map((companion) => (
-                <div key={companion._id || companion.id} className="bg-[#eafff6] rounded-2xl border border-teal-100 shadow-md hover:shadow-xl transition-all duration-300 px-12 py-7 flex flex-col justify-between" style={{ minHeight: '420px', maxWidth: '370px', margin: '0 auto' }}>
-                  <div className="flex flex-col items-center mb-6">
+                <div key={companion._id || companion.id} className="bg-[#eafff6] rounded-2xl border border-teal-200 shadow-md hover:shadow-xl transition-all duration-300 px-10 py-8 flex flex-col justify-between items-start" style={{ minHeight: '440px' }}>
+                  <div className="flex flex-col mb-4">
                     <div className="text-4xl mb-3">{companion.image || '👨‍⚕️'}</div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-1 text-center">{companion.name}</h3>
-                    <p className="text-teal-600 font-semibold text-base mb-2 text-center">{companion.specialization || 'Companion'}</p>
-                    <div className="flex items-center gap-1 mb-2">
-                      <Star className="h-4 w-4 text-yellow-500 fill-current" />
-                      <span className="text-base font-medium text-yellow-700">{companion.rating?.toFixed(1) || '4.9'}</span>
+                    <h3 className="text-xl font-bold text-gray-900 ">{companion.name}</h3>
+                    <p className="text-teal-600 font-semibold mb-2">{companion.specialization || 'Companion'}</p>
+                    <div className="flex items-center gap-1">
+                      <Star className="h-5 w-4 text-yellow-500 fill-current" />
+                      <span className="font-semibold text-yellow- text-sm">{companion.rating?.toFixed(1) || '4.9'}</span>
                     </div>
                   </div>
-                  <div className="space-y-3 mb-6">
-                    <div className="flex items-center gap-2 text-base text-gray-600">
-                      <MapPin className="w-4 h-4 text-teal-400" />
+                  <div className="space-y-2 text-sm text-gray mb-4">
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-4 h-4 text-teal-500" />
                       <span>{companion.location || 'Hyderabad, India'}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-base text-gray-600">
-                      <Clock className="w-4 h-4 text-teal-400" />
+                    <div className="flex items-center gap-2">
+                      <Clock className="w-5 h-5 text-teal-400" />
                       <span>{companion.availability || 'Mon-Fri, 9 AM - 6 PM'}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-base text-gray-600">
+                    <div className="flex items-center gap-2 ">
                       <Shield className="w-4 h-4 text-teal-400" />
                       <span>Consultation: {companion.consultation || 'Free'}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-base text-gray-600">
+                    <div className="flex items-center gap-2 ">
                       <MessageSquare className="w-4 h-4 text-teal-400" />
                       <span>{companion.languages?.join(', ') || 'English, Hindi'}</span>
                     </div>
                   </div>
-                  <p className="text-base text-gray-600 mb-6 leading-relaxed text-center">{companion.description || 'Specialist in anxiety, depression, and stress management'}</p>
-                  <div className="flex flex-col gap-3">
+                  <p className="text-gray-600 mb-4">{companion.description || 'Specialist in anxiety, depression, and stress management'}</p>
+                  <div className="flex flex-col gap-3 mt-auto">
                     {companion.whatsapp && (
                       <a
                         href={`https://wa.me/${companion.whatsapp}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full bg-[#00b386] text-white py-3 rounded-xl font-semibold hover:bg-[#009e73] transition-all duration-200 flex items-center justify-center gap-2"
+        className="w-full bg-green-600 text-white py-2.5 rounded-lg font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2"
                       >
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.85.504 3.63 1.457 5.19L2 22l4.93-1.43A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm-1.01 15.19c-2.13-.01-4.13-.7-5.81-1.91l-.41-.27.62-2.18c.09-.32.36-.55.7-.55.13 0 .26.04.37.12l1.47 1.01c.22.15.51.13.7-.05l.7-.7c.18-.18.21-.47.07-.68l-1.01-1.47a.5.5 0 0 1 .12-.37c.18-.18.47-.21.68-.07l2.18.62c.32.09.55.36.55.7 0 .13-.04.26-.12.37l-1.01 1.47c-.15.22-.13.51.05.7l.7.7c.18.18.47.21.68.07l1.47-1.01c.22-.15.51-.13.7.05l.7.7c.18.18.21.47.07.68l-1.01 1.47a.5.5 0 0 1-.37.12c-.13 0-.26-.04-.37-.12l-2.18-.62c-.32-.09-.55-.36-.55-.7 0-.13.04-.26.12-.37l1.01-1.47c.15-.22.13-.51-.05-.7l-.7-.7c-.18-.18-.47-.21-.68-.07l-1.47 1.01c-.22.15-.51.13-.7-.05l-.7-.7c-.18-.18-.21-.47-.07-.68l1.01-1.47a.5.5 0 0 1 .37-.12c.13 0 .26.04.37.12l2.18.62c.32.09.55.36.55.7 0 .13-.04.26-.12.37l-1.01 1.47c-.15.22-.13.51.05.7l.7.7c.18.18.47.21.68.07l1.47-1.01c.22-.15.51-.13.7.05l.7.7c.18.18.21.47.07.68l-1.01 1.47a.5.5 0 0 1-.37.12z"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 mr-2"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.85.504 3.63 1.457 5.19L2 22l4.93-1.43A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm-1.01 15.19c-2.13-.01-4.13-.7-5.81-1.91l-.41-.27.62-2.18c.09-.32.36-.55.7-.55.13 0 .26.04.37.12l1.47 1.01c.22.15.51.13.7-.05l.7-.7c.18-.18.21-.47.07-.68l-1.01-1.47a.5.5 0 0 1 .12-.37c.18-.18.47-.21.68-.07l2.18.62c.32.09.55.36.55.7 0 .13-.04.26-.12.37l-1.01 1.47c-.15.22-.13.51.05.7l.7.7c.18.18.47.21.68.07l1.47-1.01c.22-.15.51-.13.7.05l.7.7c.18.18.21.47.07.68l-1.01 1.47a.5.5 0 0 1-.37.12c-.13 0-.26-.04-.37-.12l-2.18-.62c-.32-.09-.55-.36-.55-.7 0-.13.04-.26.12-.37l1.01-1.47c.15-.22.13-.51-.05-.7l-.7-.7c-.18-.18-.47-.21-.68-.07l-1.47 1.01c-.22.15-.51.13-.7-.05l-.7-.7c-.18-.18-.21-.47-.07-.68l1.01-1.47a.5.5 0 0 1 .37-.12c.13 0 .26.04.37.12l2.18.62c.32.09.55.36.55.7 0 .13-.04.26-.12.37l-1.01 1.47c-.15.22-.13.51.05.7l.7.7c.18.18.47.21.68.07l1.47-1.01c.22-.15.51-.13.7.05l.7.7c.18.18.21.47.07.68l-1.01 1.47a.5.5 0 0 1-.37.12z"/></svg>
                         Chat on WhatsApp
                       </a>
                     )}
                     <div className="flex gap-2">
-                      <button className="flex-1 bg-teal-100 text-teal-700 py-2 rounded-lg font-medium hover:bg-teal-200 transition-colors flex items-center justify-center gap-2">
-                        Call
+      <button className="flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg font-medium hover:bg-gray-200 flex items-center justify-center gap-1">
+                        <Phone className="w-4 h-4" /> Call
                       </button>
-                      <button className="flex-1 bg-emerald-100 text-emerald-700 py-2 rounded-lg font-medium hover:bg-emerald-200 transition-colors flex items-center justify-center gap-2">
-                        Email
-                      </button>
+                     <button className="flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg font-medium hover:bg-gray-200 flex items-center justify-center gap-1">
+        <Mail className="w-4 h-4" /> Email
+      </button>
                     </div>
                   </div>
                 </div>
