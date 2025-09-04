@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
-import { Card, CardContent } from "../components/ui/card";
+
 
 interface Companion {
   _id: string;
   name: string;
   gender: "male" | "female" | "other";
-  experience: string;
+  specialization: string;
   availability: string;
   description?: string;
   rating?: number;
@@ -45,7 +45,7 @@ export default function CompanionPage() {
   const [addForm, setAddForm] = useState({
     name: "",
     gender: "male",
-    experience: "",
+    specialization: "",
     availability: "",
     description: "",
     image: "",
@@ -59,7 +59,7 @@ export default function CompanionPage() {
     _id: "",
     name: "",
     gender: "male",
-    experience: "",
+    specialization: "",
     availability: "",
     description: "",
     image: "",
@@ -134,7 +134,7 @@ export default function CompanionPage() {
                   </div>
                   <div className="flex items-center gap-2 text-sm text-gray-600">
                     <svg className="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 2"/></svg>
-                    <span>Experience: {comp.experience}</span>
+                    <span>Specialization: {comp.specialization}</span>
                   </div>
                   {comp.location && (
                     <div className="flex items-center gap-2 text-sm text-gray-600">
@@ -153,7 +153,7 @@ export default function CompanionPage() {
                       _id: comp._id,
                       name: comp.name || "",
                       gender: comp.gender || "male",
-                      experience: comp.experience || "",
+                      specialization: comp.specialization || "",
                       availability: comp.availability || "",
                       description: comp.description || "",
                       image: comp.image || "",
@@ -202,7 +202,7 @@ export default function CompanionPage() {
                     headers: { Authorization: `Bearer ${token}` },
                   });
                   setShowAddModal(false);
-                  setAddForm({ name: "", gender: "male", experience: "", availability: "", description: "", image: "", whatsapp: "", location: "" });
+                  setAddForm({ name: "", gender: "male", specialization: "", availability: "", description: "", image: "", whatsapp: "", location: "" });
                   fetchCompanions();
                 } catch (err) {
                   setAddError("Failed to add companion. Please check details and try again.");
@@ -241,10 +241,10 @@ export default function CompanionPage() {
                 </select>
               </div>
               <div className="mb-3">
-                <label className="block text-sm font-medium mb-1">Experience</label>
+                <label className="block text-sm font-medium mb-1">Specialization</label>
                 <Input
-                  value={addForm.experience}
-                  onChange={e => setAddForm(f => ({ ...f, experience: e.target.value }))}
+                  value={addForm.specialization}
+                  onChange={e => setAddForm(f => ({ ...f, specialization: e.target.value }))}
                   required
                 />
               </div>
@@ -312,7 +312,7 @@ export default function CompanionPage() {
                     <div className="font-semibold text-purple-700">{req.name}</div>
                     <div className="text-sm text-gray-600">Email: {req.email}</div>
                     <div className="text-sm">Gender: {req.gender}</div>
-                    <div className="text-sm">Experience: {req.experience}</div>
+                    <div className="text-sm">Specialization: {req.specialization}</div>
                     <div className="text-sm">Availability: {req.availability}</div>
                     <div className="text-sm">Description: {req.description}</div>
                     <div className="text-xs text-gray-400 mt-1">Request ID: {req._id}</div>
@@ -342,7 +342,7 @@ export default function CompanionPage() {
                 const payload = {
                   name: String(editForm.name).trim(),
                   gender: String(editForm.gender).trim(),
-                  experience: String(editForm.experience).trim(),
+                  specialization: String(editForm.specialization).trim(),
                   availability: String(editForm.availability).trim(),
                   description: editForm.description ? String(editForm.description).trim() : "",
                   image: editForm.image ? String(editForm.image).trim() : "",
@@ -352,7 +352,7 @@ export default function CompanionPage() {
                     headers: { Authorization: `Bearer ${token}` },
                   });
                   setShowEditModal(false);
-                  setEditForm({ _id: "", name: "", gender: "male", experience: "", availability: "", description: "", image: "" });
+                  setEditForm({ _id: "", name: "", gender: "male", specialization: "", availability: "", description: "", image: "", whatsapp: "", location: "" });
                   fetchCompanions();
                 } catch (err) {
                   setEditError("Failed to update companion. Please check details and try again.");
@@ -383,10 +383,10 @@ export default function CompanionPage() {
                 </select>
               </div>
               <div className="mb-3">
-                <label className="block text-sm font-medium mb-1">Experience</label>
+                <label className="block text-sm font-medium mb-1">Specialization</label>
                 <Input
-                  value={editForm.experience}
-                  onChange={e => setEditForm(f => ({ ...f, experience: e.target.value }))}
+                  value={editForm.specialization}
+                  onChange={e => setEditForm(f => ({ ...f, specialization: e.target.value }))}
                   required
                 />
               </div>

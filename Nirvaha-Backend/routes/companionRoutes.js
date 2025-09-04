@@ -20,12 +20,11 @@ router.get("/", async (req, res) => {
 // ✅ Add new companion (admin only)
 router.post("/", verifyToken, checkRole("admin"), async (req, res) => {
   try {
-    const { name, gender, experience, availability, description, image, specialization, whatsapp, location, rating } = req.body;
+    const { name, gender,  availability, description, image, specialization, whatsapp, location, rating } = req.body;
     try {
       const companion = new Companion({
         name,
         gender,
-        experience,
         availability,
         description,
         image,
@@ -47,14 +46,13 @@ router.post("/", verifyToken, checkRole("admin"), async (req, res) => {
 // ✅ Update companion (admin only)
 router.put("/:id", verifyToken, checkRole("admin"), async (req, res) => {
   try {
-    const { name, gender, experience, availability, description, image, specialization, whatsapp, location, rating } = req.body;
+    const { name, gender,  availability, description, image, specialization, whatsapp, location, rating } = req.body;
     try {
       const companion = await Companion.findByIdAndUpdate(
         req.params.id,
         {
           name,
           gender,
-          experience,
           availability,
           description,
           image,

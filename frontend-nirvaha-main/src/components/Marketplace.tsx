@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ShoppingCart, Search, X, Heart, Star, MapPin, Truck, Shield, Instagram, MessageCircle } from 'lucide-react';
 
 const categories = [
@@ -11,103 +11,12 @@ const categories = [
   'Spiritual'
 ];
 
-// Enhanced product data with multiple images and detailed descriptions
-const products = [
-  {
-    id: 1,
-    name: 'Nirvaha Jar',
-    price: 199,
-    originalPrice: 249,
-    currency: '₹',
-    images: [
-      '/NirvahaJar.png'
-    ],
-    category: 'Aromatherapy',
-    rating: 4.8,
-    reviews: 127,
-    description: 'The Nirvaha Jar is a unique wellness product inspired by the timeless teachings of the Bhagavad Gita. It contains chits of six different emotional modes, each representing a state of mind drawn from the Gita’s philosophy.Every chit is designed to guide the user through self-reflection, emotional regulation, and mindful living. By simply picking a chit daily, the user can connect with ancient wisdom and apply it to modern life-helping them find clarity, calmness, and inner strength.',
-    features: [
-      'Six Emotional Modes Inspired by Bhagavad Gita',
-      'Daily Self-Reflection Practice',
-      'Customizable for Users',
-      'Affordable & Accessible Wellness Tool',
-    ],
-    inStock: true,
-    fastDelivery: true,
-    freeShipping: true
-  },
-  {
-    id: 2,
-    name: 'Nirvaha Spiritual Journey Kit',
-    price: 399,
-    originalPrice: 499,
-    currency: '₹',
-    images: [
-      '/SpiritualJourneyKit.png'
-    ],
-    category: 'Yoga',
-    rating: 4.9,
-    reviews: 89,
-    description: 'The Nirvaha Spiritual Journey Kit is a guided wellness and mindfulness toolkit inspired by the timeless wisdom of the Bhagavad Gita. Designed to help individuals navigate life’s challenges, it combines daily practices, reflection tools, and mindful activities that strengthen inner balance, emotional intelligence, and spiritual awareness.',
-    features: [
-      'Daily Practices for Mindfulness and Self-Reflection',
-      'Reflective Journals and Guided Exercises',
-      'Mindful Activities and Creative Expressions',
-      'Comprehensive Guidebook and Resource Library'
-    ],
-    inStock: true,
-    fastDelivery: true,
-    freeShipping: true
-  },
-  {
-    id: 3,
-    name: 'Nirvaha Essential Kit',
-    price: 250,
-    originalPrice: 400,
-    currency: '₹',
-    images: [
-      '/Book.png'
-    ],
-    category: 'Wellness',
-    rating: 4.7,
-    reviews: 156,
-    description: 'The Nirvaha Essential Kit is a thoughtfully curated wellness box inspired by the wisdom of the Bhagavad Gita. It’s designed to bring balance, mindfulness, and inner strength into everyday life. Combining reflection, aromatherapy, and symbolic keepsakes, this kit helps users cultivate spiritual awareness while staying connected to timeless values. Ideal as a personal companion or a thoughtful gift, it transforms wellness into a daily ritual of peace and clarity.',
-    features: [
-      'Daily Practices for Mindfulness and Self-Reflection',
-      'Reflective Journals and Guided Exercises',
-      'Mindful Activities and Creative Expressions',
-      'Comprehensive Guidebook and Resource Library'
-    ],
-    inStock: true,
-    fastDelivery: true,
-    freeShipping: true
-  },
-  {
-    id: 4,
-    name: 'Nirvaha “Breathe and Be” Wellness Kit',
-    price: 329,
-    originalPrice: 499,
-    currency: '₹',
-    images: [
-      '/agarbathi.png'
-    ],
-    category: 'Meditation',
-    rating: 4.6,
-    reviews: 73,
-    description: 'The Nirvaha “Breathe and Be” Wellness Kit is a calming ritual box designed to help users pause, breathe, and reconnect with themselves. Combining aromatherapy, mindful breathing, and guided digital experiences, this kit transforms stress into serenity. It’s an everyday reminder that inner peace is just a breath away.',
-    features: [
-      'Aromatherapy Calm Blend Oil',
-      'Premium Incense Stick & Holder',
-      '“Breathe and Be” Affirmation Card',
-      '1-Minute Calming Visualization',
-    ],
-    inStock: true,
-    fastDelivery: true,
-    freeShipping: true
-  },
-];
+// Products will be loaded dynamically from backend
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 
 const Marketplace = () => {
+  const [products, setProducts] = useState<any[]>([]);
+
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [search, setSearch] = useState('');
   const [cartOpen, setCartOpen] = useState(false);
@@ -118,6 +27,14 @@ const Marketplace = () => {
   type Product = typeof products[0];
   type CartItem = Product & { quantity: number };
   const [cart, setCart] = useState<CartItem[]>([]);
+
+  // Fetch products from backend
+  useEffect(() => {
+  fetch(`${BACKEND_URL}/api/products`)
+      .then(res => res.json())
+      .then(data => setProducts(data))
+      .catch(err => console.error('Failed to fetch products:', err));
+  }, []);
 
   const filteredProducts = products.filter(
     (p) =>
@@ -239,23 +156,28 @@ const Marketplace = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredProducts.map((product) => (
             <div key={product.id} className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden">
-              {/* Product Image */}
+              {/* Product Badges & Image */}
               <div className="relative">
-                <img 
-                  src={product.images[0]} 
-                  alt={product.name} 
-                  className="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
-                />
-                {product.fastDelivery && (
-                  <div className="absolute top-2 left-2 bg-teal-500 text-white text-xs px-2 py-1 rounded-full">
+                {/* Badges above image */}
+                <div className="absolute z-10 flex justify-between w-full px-2 pt-2 pointer-events-none">
+                  <div className="bg-teal-500 text-white text-xs px-2 py-1 rounded-full">
                     Fast Delivery
                   </div>
-                )}
-                {product.freeShipping && (
-                  <div className="absolute top-2 right-2 bg-emerald-500 text-white text-xs px-2 py-1 rounded-full">
+                  <div className="bg-emerald-500 text-white text-xs px-2 py-1 rounded-full ml-auto">
                     Free Shipping
                   </div>
-                )}
+                </div>
+                <img 
+                  src={
+                    product.images && product.images.length > 0
+                      ? product.images[0]
+                      : product.image
+                        ? product.image
+                        : '/logo.png'
+                  }
+                  alt={product.name}
+                  className="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                />
               </div>
 
               {/* Product Info */}
@@ -320,7 +242,7 @@ const Marketplace = () => {
                   <div className="space-y-4 mb-6">
                     {cart.map((item) => (
                       <div key={item.id} className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
-                        <img src={item.images[0]} alt={item.name} className="w-16 h-16 object-cover rounded-lg" />
+                        <img src={item.images && item.images.length > 0 ? item.images[0] : '/logo.png'} alt={item.name} className="w-16 h-16 object-cover rounded-lg" />
                         <div className="flex-1">
                           <h4 className="font-semibold text-gray-900">{item.name}</h4>
                           <p className="text-teal-600 font-bold">{item.currency}{item.price}</p>

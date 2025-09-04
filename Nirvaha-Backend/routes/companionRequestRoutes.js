@@ -49,7 +49,7 @@ router.post("/:id/accept", verifyToken, checkRole("admin"), async (req, res) => 
     const companion = new Companion({
       name: request.name,
       gender: request.gender,
-      experience: request.experience,
+      specialization: request.specialization,
       availability: request.availability,
       description: request.description,
       image: request.image,
